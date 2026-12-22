@@ -14,7 +14,7 @@ on:
 jobs:
   coverage:
     name: "Coverage"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4

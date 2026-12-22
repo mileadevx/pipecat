@@ -5,7 +5,7 @@ on: workflow_dispatch
 jobs:
   build:
     name: 'Build and upload wheels'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
 
   publish-to-test-pypi:
     name: 'Publish to Test PyPI'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build]
     environment:
       name: testpypi
